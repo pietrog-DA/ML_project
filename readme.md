@@ -98,15 +98,17 @@ Evaluated on an independent, stratified 20% holdout Test Set ($N = 1,300$ total 
 
 ```text
 ├── data/
-│   ├── raw/                  # Original UCI CSV files (winequality-red.csv, winequality-white.csv)
-│   └── processed/            # Cleaned & merged datasets
-├── notebooks/
-│   └── wine_quality_ml.ipynb # Complete EDA, Feature Engineering, & Training Pipeline
-├── src/
-│   ├── feature_engineering.py# Domain ratio generator script
-│   └── train_predict.py      # Decoupled Dual Random Forest pipeline
-├── README.md                 # Project Documentation
-└── requirements.txt          # PythonDependencies
+│   ├── raw/                                   # Original UCI CSV files (red and white)
+│   └── processed/wine_quality_combined.csv    # Cleaned and merged dataset
+├── notebook/
+│   ├── eda_and_processing.ipynb               # EDA, cleaning and feature engineering
+│   ├── logistic_regression_model.ipynb        # Baseline model
+│   ├── decision_tree_model.ipynb
+│   ├── random_forest_model.ipynb              # Final dual Random Forest
+│   ├── xgboost_model.ipynb
+│   ├── model_comparison.ipynb
+│   └── model_evaluation_and_comparison.ipynb  # Final benchmark table
+└── readme.md
 ```
 
 ---
@@ -116,11 +118,11 @@ Evaluated on an independent, stratified 20% holdout Test Set ($N = 1,300$ total 
 ### 1. Requirements
 Ensure you have Python 3.9+ installed along with the required libraries:
 ```bash
-pip install pandas numpy scikit-learn imbalanced-learn
+pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn xgboost
 ```
 
 ### 2. Execution
-Run the complete pipeline from notebook or Python environment:
+Open the notebooks in order: start with `eda_and_processing.ipynb`, then the model notebooks, then `model_evaluation_and_comparison.ipynb`. The core of the final model:
 ```python
 from sklearn.ensemble import RandomForestClassifier
 
